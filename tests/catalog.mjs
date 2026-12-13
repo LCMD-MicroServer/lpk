@@ -37,6 +37,7 @@ assert.equal(extractComposeOverride('compose_override:\n\tservices: {}\n'), null
 let activeTrees = 0;
 let peakTrees = 0;
 let splitSearches = 0;
+let searchedDailyDescription = false;
 globalThis.fetch = async (url, options) => {
   const path = String(url);
   let data;
@@ -44,7 +45,9 @@ globalThis.fetch = async (url, options) => {
     const query = new URL(path).searchParams.get('q');
     const fullWindow = `lzc-app in:name created:2008-01-01..${new Date().toISOString().slice(0, 10)}`;
     if (query.includes('created:')) splitSearches++;
+    if (query === '懒猫微服' && !new URL(path).searchParams.has('sort')) searchedDailyDescription = true;
     if (query === 'lzc-app in:name' || query === fullWindow) data = { items: [], total_count: 1001 };
+    else if (query === '懒猫微服') data = { items: [{ full_name: 'LCMD-MicroServer/mediary-scout-lazcapp', stargazers_count: 0, owner: { login: 'LCMD-MicroServer' }, description: 'mediary-scout 懒猫微服版本' }], total_count: 1 };
     else data = { items: [], total_count: 0 };
   }
   else if (path.endsWith('/graphql')) {
@@ -68,24 +71,28 @@ globalThis.fetch = async (url, options) => {
   return { ok: true, status: 200, json: async () => data };
 };
 const catalog = await collect();
-assert.equal(catalog.count, 3);
-assert.equal(peakTrees, 3);
+assert.equal(catalog.count, 4);
+assert.equal(peakTrees, 4);
 assert.equal(splitSearches, 3);
+assert.equal(catalog.entries.some(entry => entry.repo === 'LCMD-MicroServer/mediary-scout-lazcapp'), true);
 assert.equal(catalog.entries[0].id, 'community.lazycat.app.adminer');
 assert.equal(catalog.entries[0].packageYaml, undefined);
 assert.equal(catalog.entries[0].manifestYaml, undefined);
 assert.match(catalog.entries[0].packageUrl, /\/package.yml$/);
 assert.match(catalog.entries[0].manifestUrl, /\/lzc-manifest.yml$/);
 assert.equal(catalog.entries[0].deployParamsUrl?.includes('/lzc-deploy-params.yml'), true);
-assert.equal(catalog.stats.kpis.count, 3);
-assert.equal(catalog.stats.kpis.sources, 1);
+assert.equal(catalog.stats.kpis.count, 4);
+assert.equal(catalog.stats.kpis.sources, 2);
 assert.equal(catalog.stats.sources[0].name, 'lazycat-contrib');
 assert.equal(catalog.stats.authors[0].name, 'Adminer Team');
 activeTrees = 0;
 peakTrees = 0;
-const incremental = await collect({ previous: catalog.entries, full: false });
-assert.equal(incremental.count, 3);
-assert.equal(peakTrees, 0);
+searchedDailyDescription = false;
+const incremental = await collect({ previous: catalog.entries.filter(entry => entry.repo !== 'LCMD-MicroServer/mediary-scout-lazcapp'), full: false });
+assert.equal(incremental.count, 4);
+assert.equal(searchedDailyDescription, true);
+assert.equal(peakTrees, 1);
+assert.equal(incremental.entries.some(entry => entry.repo === 'LCMD-MicroServer/mediary-scout-lazcapp'), true);
 assert.equal(incremental.entries.every(entry => entry.rev === 'a'.repeat(40)), true);
 assert.equal(incremental.entries[0].author, 'Adminer Team');
 assert.equal(incremental.entries[0].contentFiles.length, 1);

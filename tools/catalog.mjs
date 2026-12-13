@@ -220,10 +220,15 @@ async function searchCandidates(previous = [], full = true) {
     console.error(`discovered ${candidates.size} candidates after ${sliced}`);
   }
   if (full) for (const query of queries) await searchSlice(query);
-  else for (const query of dailyQueries) {
-    const data = await searchPage(query, 1, 'updated');
-    for (const item of data.items || []) addItem(item);
-    console.error(`discovered ${candidates.size} candidates after recent ${query}`);
+  else {
+    for (const query of dailyQueries) {
+      const data = await searchPage(query, 1, 'updated');
+      for (const item of data.items || []) addItem(item);
+      console.error(`discovered ${candidates.size} candidates after recent ${query}`);
+    }
+    // Descriptions such as "懒猫微服版本" may have no lzcapp name or topic.
+    // Fetch every page so older repositories are not lost behind the top 100.
+    await searchSlice('懒猫微服');
   }
   for (const line of readFileSync(new URL('./manual.txt', import.meta.url), 'utf8').split('\n')) {
     const repo = line.trim();
