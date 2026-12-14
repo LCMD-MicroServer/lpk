@@ -1,0 +1,456 @@
+{
+  "recordedAt": "2026-12-14T05:54:25.616Z",
+  "catalog": {
+    "generatedAt": "2026-12-14T05:21:52.938Z",
+    "count": 893,
+    "sha256": "4dc8cd2c177b0fc5e87c4a381efbc8dd4ba18c07acd012b867ffc372c9f35e40"
+  },
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13500H",
+    "node": "v26.13.1"
+  },
+  "samples": 893,
+  "fetchErrors": [],
+  "corpusFingerprint": "715bb0305f34816f23ebc39615dc6d0a33cd5f2a8c4f2890f0e4cd23fc9c9bd2",
+  "previous": {
+    "binarySha256": "252a0dace0e546e7e5e706a0adb3cbf35e88d260608001d6029187adf8f0b35e",
+    "timesMs": [
+      1401.84,
+      827.16,
+      450.01
+    ],
+    "medianMs": 827.16,
+    "processesPerIteration": 893,
+    "accepted": 860,
+    "rejected": 0,
+    "deferred": 33
+  },
+  "current": {
+    "binarySha256": "e2f41757f4bbba720a5e4b76524f0f37d4c5c8e91a7d9aa0589106f29682648c",
+    "timesMs": [
+      73.81,
+      102.76,
+      108.18
+    ],
+    "medianMs": 102.76,
+    "processesPerIteration": 30,
+    "accepted": 893,
+    "rejected": 0,
+    "deferred": 0
+  },
+  "previousComplete": {
+    "elapsedMs": 12614.77,
+    "iterations": 1,
+    "fallbacks": 33,
+    "accepted": 893,
+    "rejected": 0,
+    "referenceVersion": "2.0.8"
+  },
+  "nativeSpeedup": 8.05,
+  "differences": [
+    {
+      "repo": "lazycat-contrib/astrlink-lzcapp",
+      "rev": "e518e37dcd002d900f18c923e524428a262b57a5",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 19 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/campfire-lzcapp",
+      "rev": "18e3fbe0df852498791f60f26184abfa781a24f7",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 19 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/once-campfire-rust-lzcapp",
+      "rev": "e7ce9a60d4764c8412adeaa3c05eeec0db4cda5a",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 15 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/coder-lzcapp",
+      "rev": "b8bfb91c589632f720048888dabc1c11ddba897f",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 38 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/enzo-lzcapp",
+      "rev": "f68f1a11dfedca8dd3a7cc6e4cbe1d9eaaf8ef28",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 33 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/fizzy-lzcapp",
+      "rev": "ff00e1f7f6d16a449a00d78e43bde7a3636e3fb3",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 18 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/flowplan-lzcapp",
+      "rev": "3be74da2529eef804386061dc40653c963405436",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 33 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/fluxdown-lzcapp",
+      "rev": "ba1afe233008903f0abdb9aad1b532ad12ac9a12",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 56 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/gcopy-lzcapp",
+      "rev": "902f6618f722274fd7fad5ab56d03ead9623a228",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 24 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/gotify-lzcapp",
+      "rev": "e4cb75ba8d6e6fd70f360b2ad75626fa7b62d9bc",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 8 column 3"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/headscale-lzcapp",
+      "rev": "c6b2934bac2ac1620e1d7b6e21c1ee30b38959f4",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 20 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/lazydb-hub-lzcapp",
+      "rev": "186662a646a2a462f2bef4d700671fbe2c28ecc0",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 10 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/libretv-lzcapp",
+      "rev": "d58b65dd6328942c3d8f0db2b55f6f927c60ed31",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 15 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/llama.cpp-lzcapp",
+      "rev": "45030bde8d7c3eee00309d89fc058e0817ff593d",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 18 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/magpie-lzcapp",
+      "rev": "475f4114a53fc30fa5c4765ff50b30fa1ce69b6b",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 48 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "itgo067/niubigeo-lzcapp",
+      "rev": "9644c50ac2e4b57beb55295235aeb8902355bfc9",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: \"-\" is only valid inside a block at line 16 column 3"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/nowledge-mem-lzcapp",
+      "rev": "05d2b2ef8689034ee6cf89d904e0d9df600dd527",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: \"-\" is only valid inside a block at line 151 column 3"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/onecli-lzcapp",
+      "rev": "e8269594146572a314c34e7c5f96daeced875b21",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 39 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/openlist-lzcapp",
+      "rev": "dc26f54ecd7d79831a3887cba6142cf33489884a",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 4 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/openship-lzcapp",
+      "rev": "f9f7fe68605f5cc2df438f97bef5499d63bd8246",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: block sequence entries are not allowed in this context at line 82 column 33"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/palmr-lzcapp",
+      "rev": "d02ee54a72498e253f3d2c1ef6ba216f9b77696f",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 19 column 2"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/peertube-lzcapp",
+      "rev": "05e25b14f9e6a92d2f54498d8e95ecf12c0cadfd",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 55 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/pocket-id-lzcapp",
+      "rev": "2c2b4548b39ef413048504842ed837cfd33a3769",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 16 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/proxynodehub-lzcapp",
+      "rev": "72a76150676cee785496d1dc1e07e3517029e8c7",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 28 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/qbittorrentee-lzcapp",
+      "rev": "cdef1bc3a6eded194983930cde1d9858383152cc",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 14 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/qbittorrentee-multi-instance-lzcapp",
+      "rev": "173fd1019399107746cb83d85366a75201d758d2",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 14 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/relay-panel-lzcapp",
+      "rev": "caa7fd3560c5eef760d41599e6ef105aaa81f3a3",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 123 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/rustdesk-lzcapp",
+      "rev": "ceb4a1168b84f88cacd5d4629d3c32ed492222c4",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 35 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/rustdesk-s6-lzcapp",
+      "rev": "92971d56195bd03af0b8ac2ae9a0f527d7340ac9",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 22 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/sctgdesk-server-lzcapp",
+      "rev": "388eea071489c31ff6ccea17ff741c11a8bc1015",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 14 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/transmission-lzcapp",
+      "rev": "12e15f2b962575d2754ddda3b51085fe9e00e690",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 31 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/voidauth-lzcapp",
+      "rev": "5f64f3cb5052018a40dcc02ca90f916063949b6b",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 15 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "repo": "lazycat-contrib/wg-easy-lzcapp",
+      "rev": "50ef1d2315886fd97ece5edd218679352959f53e",
+      "previous": {
+        "code": 2,
+        "reason": "lzc-manifest.yml: while parsing a block mapping, did not find expected key at line 36 column 1"
+      },
+      "current": {
+        "code": 0,
+        "reason": ""
+      }
+    }
+  ],
+  "limits": [
+    "Pinned corpus contains only previously indexed apps; it cannot measure recall or false positives among excluded candidates.",
+    "Previous timing includes native per-entry checks only, excluding lzc-cli fallback cost; deferred is not a rejection.",
+    "Agreement with an old tool is not an independently labeled accuracy score.",
+    "Both binaries run locally with the same Rust toolchain; durations cannot be directly compared with GitHub Actions network-inclusive refresh time."
+  ]
+}

@@ -1,0 +1,18 @@
+# Reduced reproduction of lazycat-contrib/nowledge-mem-lzcapp's conditional environment.
+application:
+  subdomain: nowledge-mem
+services:
+  nowledge-mem-snap:
+    image: registry.example/nowledge-mem-snap:1
+    environment:
+      - TZ={{.U.snap_tz}}
+      - NMEM_SNAP_OIDC_ENABLED={{.U.snap_oidc_enabled}}
+      - NMEM_SNAP_OIDC_ISSUER_URL=${LAZYCAT_AUTH_OIDC_ISSUER_URI}
+{{- if .U.snap_oidc_allowed_domains }}
+      - NMEM_SNAP_OIDC_ALLOWED_DOMAINS={{ .U.snap_oidc_allowed_domains }}
+{{- end }}
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - http://localhost:14335/healthz

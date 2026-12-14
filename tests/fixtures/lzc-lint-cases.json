@@ -1,0 +1,704 @@
+[
+  {
+    "name": "package-value-cloud.demo",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-demo",
+    "packageYaml": "package: demo\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-cloud.demo-app",
+    "packageYaml": "package: cloud.demo-app\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-Invalid_ID",
+    "packageYaml": "package: Invalid_ID\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-cloud..demo",
+    "packageYaml": "package: cloud..demo\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-cloud.-demo",
+    "packageYaml": "package: cloud.-demo\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-cloud.demo--app",
+    "packageYaml": "package: cloud.demo--app\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-cloud.demo-",
+    "packageYaml": "package: cloud.demo-\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-null",
+    "packageYaml": "package: null\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-true",
+    "packageYaml": "package: true\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-false",
+    "packageYaml": "package: false\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-123",
+    "packageYaml": "package: 123\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-[cloud.demo]",
+    "packageYaml": "package: [cloud.demo]\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-value-[]",
+    "packageYaml": "package: []\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-{}",
+    "packageYaml": "package: {}\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-\"cloud.demo \"",
+    "packageYaml": "package: \"cloud.demo \"\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-value-\"\"",
+    "packageYaml": "package: \"\"\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-document-17",
+    "packageYaml": "",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-18",
+    "packageYaml": null,
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-19",
+    "packageYaml": "name: Demo\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-20",
+    "packageYaml": "null\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-21",
+    "packageYaml": "false\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-22",
+    "packageYaml": "[demo]\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-23",
+    "packageYaml": "package: cloud.demo\npackage: other.demo\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-document-24",
+    "packageYaml": "package: [\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-document-25",
+    "packageYaml": "---\npackage: cloud.demo\n---\npackage: other.demo\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "package-document-26",
+    "packageYaml": "base: &b\n  package: cloud.demo\n<<: *b\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "package-document-27",
+    "packageYaml": "base: &b\n  package: cloud.demo\n<<: *b\npackage: Invalid_ID\n",
+    "manifestYaml": "package: cloud.demo\nversion: 1.0.0\napplication:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-demo-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-demo-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-' '-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: ' '\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-' '-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: ' '\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-\"\"-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: \"\"\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-\"\"-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: \"\"\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-null-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: null\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-null-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: null\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-Null-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: Null\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-Null-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: Null\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-NULL-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: NULL\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-NULL-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: NULL\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-true-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: true\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-true-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: true\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-false-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: false\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-false-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: false\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-True-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: True\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-True-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: True\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-FALSE-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: FALSE\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-FALSE-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: FALSE\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain--0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: -0\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain--0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: -0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0.0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0.0\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-0.0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0.0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0_0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0_0\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0_0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0_0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0x0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0x0\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-0x0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0x0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0b0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0b0\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-0b0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0b0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-0o0-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0o0\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-0o0-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0o0\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-.nan-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: .nan\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-.nan-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: .nan\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-.NaN-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: .NaN\n",
+    "accepted": false
+  },
+  {
+    "name": "subdomain-.NaN-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: .NaN\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-123-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 123\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-123-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 123\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-[]-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: []\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-[]-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: []\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-{}-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: {}\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-{}-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: {}\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-[demo]-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: [demo]\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-[demo]-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: [demo]\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-{{ .S.AppDomain }}-yaml",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: {{ .S.AppDomain }}\n",
+    "accepted": true
+  },
+  {
+    "name": "subdomain-{{ .S.AppDomain }}-text",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: {{ .S.AppDomain }}\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "conditional",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\n{{- if .U.flag }}\nservices:\n  app:\n    image: nginx\n{{- end }}\n",
+    "accepted": true
+  },
+  {
+    "name": "inline",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: {{if .U.domain}}{{.U.domain}}{{else}}demo{{end}}\n",
+    "accepted": true
+  },
+  {
+    "name": "unclosed",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: {{ .U.domain\n",
+    "accepted": true
+  },
+  {
+    "name": "merge",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "base: &b\n  subdomain: demo\napplication:\n  <<: *b\n",
+    "accepted": true
+  },
+  {
+    "name": "mergeOverride",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "base: &b\n  subdomain: demo\napplication:\n  <<: *b\n  subdomain: null\n",
+    "accepted": false
+  },
+  {
+    "name": "mergeEarlier",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "base: &b\n  subdomain: demo\napplication:\n  subdomain: null\n  <<: *b\n",
+    "accepted": false
+  },
+  {
+    "name": "mergeArray",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "a: &a\n  subdomain: first\nb: &b\n  subdomain: null\napplication:\n  <<: [*a,*b]\n",
+    "accepted": true
+  },
+  {
+    "name": "duplicate",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: 0\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "noDomain",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application: {}\n",
+    "accepted": false
+  },
+  {
+    "name": "wrongHierarchy",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "services:\n  demo:\n    subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "wrongHierarchyBroken",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "services:\n  demo:\n    subdomain: demo\nbroken: [\n",
+    "accepted": true
+  },
+  {
+    "name": "embedded",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\n  image: embed:demo\n",
+    "accepted": true
+  },
+  {
+    "name": "servicesArray",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\nservices: []\n",
+    "accepted": true
+  },
+  {
+    "name": "servicesString",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\nservices: invalid\n",
+    "accepted": true
+  },
+  {
+    "name": "unknownTag",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\nextra: !unknown value\n",
+    "accepted": true
+  },
+  {
+    "name": "multidoc",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\n---\napplication: {}\n",
+    "accepted": true
+  },
+  {
+    "name": "quotedColonBroken",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain: \"https://demo\"\nbroken: [\n",
+    "accepted": false
+  },
+  {
+    "name": "spacesBroken",
+    "packageYaml": "package: cloud.demo\nversion: 1.0.0\n",
+    "manifestYaml": "application:\n  subdomain : demo\nbroken: [\n",
+    "accepted": false
+  },
+  {
+    "name": "scalar-extra-NaN",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: NaN\n",
+    "accepted": true
+  },
+  {
+    "name": "scalar-extra--.0",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: -.0\n",
+    "accepted": true
+  },
+  {
+    "name": "scalar-extra-+.0",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: +.0\n",
+    "accepted": true
+  },
+  {
+    "name": "scalar-extra--.00",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: -.00\n",
+    "accepted": true
+  },
+  {
+    "name": "scalar-extra-+.00",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: +.00\n",
+    "accepted": true
+  },
+  {
+    "name": "scalar-extra-.0",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: .0\n",
+    "accepted": false
+  },
+  {
+    "name": "scalar-extra-.0e1",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: .0e1\n",
+    "accepted": false
+  },
+  {
+    "name": "scalar-extra-0e-2",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: 0e-2\n",
+    "accepted": false
+  },
+  {
+    "name": "scalar-extra-0e9999",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: 0e9999\n",
+    "accepted": false
+  },
+  {
+    "name": "scalar-extra-00",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: 00\n",
+    "accepted": false
+  },
+  {
+    "name": "scalar-extra-0_1",
+    "packageYaml": "package: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: 0_1\n",
+    "accepted": true
+  },
+  {
+    "name": "tagged-package-!!str null",
+    "packageYaml": "package: !!str null\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "tagged-package-!!bool invalid",
+    "packageYaml": "package: !!bool invalid\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!bool FALSE",
+    "packageYaml": "package: !!bool FALSE\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "tagged-package-!!int invalid",
+    "packageYaml": "package: !!int invalid\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!int 1.0",
+    "packageYaml": "package: !!int 1.0\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!int 0x1",
+    "packageYaml": "package: !!int 0x1\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!float bad",
+    "packageYaml": "package: !!float bad\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!float 0x1",
+    "packageYaml": "package: !!float 0x1\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!null bad",
+    "packageYaml": "package: !!null bad\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "tagged-package-!!null null",
+    "packageYaml": "package: !!null null\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": true
+  },
+  {
+    "name": "tagged-package-!unknown cloud.demo",
+    "packageYaml": "package: !unknown cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  },
+  {
+    "name": "empty-first-multidoc",
+    "packageYaml": "---\n---\npackage: cloud.demo\n",
+    "manifestYaml": "application:\n  subdomain: demo\n",
+    "accepted": false
+  }
+]

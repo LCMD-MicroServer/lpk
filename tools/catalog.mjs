@@ -1,8 +1,6 @@
 #!/usr/bin/env node
 // Collect public LPK v1/v2 source projects. Only index layouts the browser packer supports.
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { computeStats } from '../web/stats.js';
@@ -132,27 +130,32 @@ export function entryFromFiles({ repo, rev, stars, owner, description = '', crea
   };
 }
 
-function passesLzcLint(entry) {
-  const dir = mkdtempSync(join(tmpdir(), 'lpk-index-'));
-  try {
-    if (entry.packageYaml) writeFileSync(join(dir, 'package.yml'), entry.packageYaml);
-    writeFileSync(join(dir, 'lzc-manifest.yml'), entry.manifestYaml);
-    writeFileSync(join(dir, 'lzc-build.yml'), 'manifest: ./lzc-manifest.yml\n');
-    const result = spawnSync('lzc-cli', ['project', 'lint', dir], { encoding: 'utf8', timeout: 15_000 });
-    if (result.error) throw result.error;
-    return result.status === 0;
-  } finally { rmSync(dir, { recursive: true, force: true }); }
-}
-
-function passesIndexLint(entry) {
-  if (process.env.LPK_INDEX_SKIP_LINT === '1') return true;
+export function lintEntries(entries) {
+  if (!entries.length) return [];
+  const pieces = [];
+  for (const entry of entries) {
+    for (const text of [entry.packageYaml ?? null, entry.manifestYaml]) {
+      const bytes = Buffer.from(text ?? '');
+      if (bytes.length > 2 * 1024 * 1024) throw Error(`Manifest too large for Rust validator: ${entry.repo}`);
+      const length = Buffer.alloc(4);
+      length.writeUInt32LE(text === null ? 0xffffffff : bytes.length);
+      pieces.push(length, bytes);
+    }
+  }
   const binary = fileURLToPath(new URL('../target/release/catalog-lint', import.meta.url));
-  const input = Buffer.concat([Buffer.from(entry.packageYaml || entry.manifestYaml), Buffer.from([0]), Buffer.from(entry.manifestYaml)]);
-  const result = spawnSync(binary, [], { input, encoding: 'utf8', timeout: 2_000 });
-  if (!result.error && result.status === 0) return true;
-  if (!result.error && result.status === 1) return false;
-  console.error(`lzc-cli fallback for ${entry.repo}: ${result.error?.message || result.stderr.trim()}`);
-  return passesLzcLint(entry);
+  const result = spawnSync(binary, ['--batch'], { input: Buffer.concat(pieces), encoding: 'utf8', timeout: 10_000, maxBuffer: 1024 * 1024 });
+  if (result.error || result.status !== 0) {
+    throw Error(`Rust catalog validator failed: ${result.error?.message || result.stderr.trim() || `exit ${result.status}`}`);
+  }
+  const lines = result.stdout.trimEnd().split('\n');
+  if (lines.length !== entries.length || lines.some(line => line !== '0' && !line.startsWith('1\t'))) {
+    throw Error('Invalid batch response from Rust catalog validator');
+  }
+  return lines.map((line, index) => {
+    if (line === '0') return true;
+    console.error(`reject ${entries[index].repo}: ${line.slice(2)}`);
+    return false;
+  });
 }
 
 async function searchCandidates(previous = [], full = true) {
@@ -253,7 +256,7 @@ async function blobs(batch) {
   return data.data || {};
 }
 
-export async function collect({ previous = [], full = true } = {}) {
+export async function collect({ previous = [], full = true, validate = lintEntries } = {}) {
   if (!token) throw Error('GH_TOKEN or GITHUB_TOKEN is required for GitHub GraphQL');
   const candidates = await searchCandidates(previous, full);
   const catalog = [];
@@ -261,6 +264,15 @@ export async function collect({ previous = [], full = true } = {}) {
   for (let start = 0; start < candidates.length; start += 30) {
     const batch = candidates.slice(start, start + 30);
     const result = await blobs(batch);
+    // Validate current source even for unchanged revisions: cached entries may
+    // have been admitted by an older validator. One Rust process per API batch.
+    const sources = batch.map((candidate, index) => ({
+      index, repo: candidate.repo,
+      packageYaml: result[`r${index}`]?.package?.text ?? null,
+      manifestYaml: result[`r${index}`]?.manifest?.text || '',
+    })).filter(source => source.manifestYaml);
+    const verdicts = validate(sources);
+    const valid = new Set(sources.filter((source, index) => verdicts[index]).map(source => source.index));
     const entries = new Array(batch.length);
     const concurrency = Math.min(8, batch.length);
     let processed = 0;
@@ -268,7 +280,7 @@ export async function collect({ previous = [], full = true } = {}) {
       for (let index = worker; index < batch.length; index += concurrency) {
         try {
           const source = result[`r${index}`];
-          if (!source?.manifest?.text) continue;
+          if (!source?.manifest?.text || !valid.has(index)) continue;
           const rev = source.defaultBranchRef?.target?.oid;
           if (!rev) continue;
           const metadata = {
@@ -296,7 +308,7 @@ export async function collect({ previous = [], full = true } = {}) {
           const tree = await github(`/repos/${batch[index].repo}/git/trees/${rev}?recursive=1`);
           if (tree.truncated) continue;
           const entry = entryFromFiles({ ...batch[index], ...metadata, rev, packageYaml: source.package?.text || '', manifestYaml: source.manifest.text, buildYaml: source.build?.text || '', tree: tree.tree });
-          if (entry && passesIndexLint(entry)) entries[index] = entry;
+          if (entry) entries[index] = entry;
         } catch (error) { console.error(`skip ${batch[index].repo}: ${error.message}`); }
         finally {
           processed++;

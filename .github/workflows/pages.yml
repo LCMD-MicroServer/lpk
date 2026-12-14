@@ -33,8 +33,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install LPK validator
-        run: npm install --global @lazycatcloud/lzc-cli@2.0.8
       - name: Test Rust core
         run: cargo test --locked
       - name: Build WebAssembly
@@ -45,6 +43,7 @@ jobs:
           cargo build --release --locked --features native-lint --bin catalog-lint
       - name: Test browser package format
         run: |
+          node tests/lint.mjs
           node tests/catalog.mjs
           node tests/site.mjs
           node tests/stats.mjs

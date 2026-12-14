@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 
 process.env.GH_TOKEN = 'fixture';
-process.env.LPK_INDEX_SKIP_LINT = '1';
 process.env.LPK_INDEX_SEARCH_INTERVAL_MS = '0';
 const { collect, entryFromFiles, extractComposeOverride } = await import('../tools/catalog.mjs');
 const packageYaml = 'package: community.lazycat.app.adminer\nversion: 6.2.0\nname: Adminer\nauthor: Adminer Team\ndescription: 数据库管理面板\nhomepage: https://example.com\n';
@@ -75,7 +74,8 @@ globalThis.fetch = async (url, options) => {
   else throw Error(`Unexpected API call ${path}`);
   return { ok: true, status: 200, json: async () => data };
 };
-const catalog = await collect();
+const validate = entries => entries.map(() => true);
+const catalog = await collect({ validate });
 assert.equal(catalog.count, 4);
 assert.equal(peakTrees, 4);
 assert.equal(splitSearches, 3);
@@ -93,7 +93,7 @@ assert.equal(catalog.stats.authors[0].name, 'Adminer Team');
 activeTrees = 0;
 peakTrees = 0;
 searchedDailyDescription = false;
-const incremental = await collect({ previous: catalog.entries.filter(entry => entry.repo !== 'LCMD-MicroServer/mediary-scout-lazcapp'), full: false });
+const incremental = await collect({ previous: catalog.entries.filter(entry => entry.repo !== 'LCMD-MicroServer/mediary-scout-lazcapp'), full: false, validate });
 assert.equal(incremental.count, 4);
 assert.equal(searchedDailyDescription, true);
 assert.equal(peakTrees, 1);
@@ -102,3 +102,14 @@ assert.equal(incremental.entries.every(entry => entry.rev === 'a'.repeat(40)), t
 assert.equal(incremental.entries[0].author, 'Adminer Team');
 assert.equal(incremental.entries[0].contentFiles.length, 1);
 console.log('Repository discovery, incremental reuse, and LPK v2 filtering test passed');
+
+let validatedCached = 0;
+const rechecked = await collect({ previous: catalog.entries, full: false, validate: entries => {
+  validatedCached += entries.length;
+  return entries.map(entry => entry.repo !== 'lazycat-contrib/adminer-lzcapp');
+} });
+assert.equal(validatedCached, 4);
+assert.equal(rechecked.count, 3);
+assert.equal(rechecked.entries.some(entry => entry.repo === 'lazycat-contrib/adminer-lzcapp'), false);
+await assert.rejects(collect({ previous: catalog.entries, full: false, validate: () => { throw Error('validator unavailable'); } }), /validator unavailable/);
+console.log('Unchanged repositories are revalidated; validator failures abort collection');

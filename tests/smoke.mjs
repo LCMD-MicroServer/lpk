@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const bytes = readFileSync('target/wasm32-unknown-unknown/release/browser_lpk.wasm');
@@ -96,15 +95,5 @@ try {
   const check = spawnSync('python3', ['-c', 'import zipfile,sys,tarfile,io; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert z.namelist()==["manifest.yml","compose.override.yml","content.tar"]; assert b"cloud.lazycat.app.demo" in z.read("manifest.yml"); t=tarfile.open(fileobj=io.BytesIO(z.read("content.tar"))); assert t.extractfile("./dist/index.html").read()==b"<h1>Legacy</h1>"', path], { encoding: 'utf8' });
   assert.ifError(check.error);
   assert.equal(check.status, 0, check.stderr);
-  const cli = spawnSync('which', ['lzc-cli'], { encoding: 'utf8' });
-  assert.equal(cli.status, 0, 'lzc-cli must be installed for format verification');
-  const coreUrl = pathToFileURL(join(dirname(realpathSync(cli.stdout.trim())), '../lib/lpk/core.js')).href;
-  const info = spawnSync(process.execPath, ['--input-type=module', '-e', 'const {inspectLpkPackage} = await import(process.argv[1]); console.log(JSON.stringify(await inspectLpkPackage(process.argv[2])))', coreUrl, path], { encoding: 'utf8', timeout: 15000 });
-  assert.ifError(info.error);
-  assert.equal(info.status, 0, info.stderr);
-  const inspected = JSON.parse(info.stdout);
-  assert.equal(inspected.lpkVersion, 'v1');
-  assert.equal(inspected.packageID, 'cloud.lazycat.app.demo');
-  assert.equal(inspected.appVersion, '1.0.0');
-  console.log('Wasm LPK v1 ZIP checksums and official CLI recognition passed');
+  console.log('Wasm LPK v1 ZIP checksums and nested content passed');
 } finally { rmSync(legacyDirectory, { recursive: true, force: true }); }

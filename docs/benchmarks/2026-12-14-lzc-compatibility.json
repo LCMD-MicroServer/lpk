@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-14T05:54:06.349Z",
+  "referenceVersion": "2.0.8",
+  "scope": "project lint pass/fail for supported default-root inputs; warning text is not a rejection rule",
+  "catalog": {
+    "count": 893,
+    "referenceMs": 221.63,
+    "referenceAccepted": 893,
+    "rustAccepted": 893,
+    "agreement": 893,
+    "differences": []
+  },
+  "edgeCases": {
+    "count": 117,
+    "referenceMs": 20.24,
+    "referenceAccepted": 69,
+    "rustAccepted": 69,
+    "agreement": 117,
+    "differences": []
+  }
+}
