@@ -171,11 +171,13 @@
     "generatedAt": "2026-12-14T05:21:52.938Z",
     "count": 893,
     "sha256": "4dc8cd2c177b0fc5e87c4a381efbc8dd4ba18c07acd012b867ffc372c9f35e40",
-    "bytes": 1025252
+    "bytes": 1025252,
+    "commit": "e1d430d0e47e3fd7c233cfca048fecbc1913987d"
   },
   "limits": [
     "Index refresh duration includes GitHub API/network/discovery, not just validation.",
     "Detailed Actions logs returned HTTP 403 without authentication; fallback/rejection/candidate counts are not available yet.",
     "No independently labeled complete corpus: accuracy, precision, and recall cannot be calculated from the number of indexed applications."
-  ]
+  ],
+  "workflowDurationSeconds": 237
 }

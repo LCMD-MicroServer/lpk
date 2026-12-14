@@ -12,6 +12,7 @@ Source: `2250e2ec7656f4311a24843661134a7a194f364d`, success.
 | Install LPK validator | 10 s |
 | Native validator build/tests | 6 s |
 | Deploy job, including other steps | 216 s |
+| Workflow, including queue and all steps | 237 s |
 | Indexed entries | 893 |
 
 The refresh time includes repository searches, GitHub API/network traffic, tree retrieval, and validation. Detailed Actions logs returned HTTP 403, so the original run's candidate/rejection/fallback counts are unknown. Counts from local replay below must not be presented as measured online counts.
@@ -59,8 +60,20 @@ node tools/benchmark-lint.mjs baseline-catalog.json /tmp/lpk-validator-baseline/
 node tools/compare-lzc-reference.mjs /tmp/lpk-validator-reference/node_modules/@lazycatcloud/lzc-cli /tmp/lpk-validation-corpus/corpus.json docs/benchmarks/2026-12-14-lzc-compatibility.json
 ```
 
-The baseline catalog must match SHA-256 `4dc8cd2c177b0fc5e87c4a381efbc8dd4ba18c07acd012b867ffc372c9f35e40`. Raw JSON reports contain source fingerprints and binary SHA-256 hashes.
+Recover the pinned baseline catalog with `git show e1d430d:web/catalog.json > baseline-catalog.json`. The baseline catalog must match SHA-256 `4dc8cd2c177b0fc5e87c4a381efbc8dd4ba18c07acd012b867ffc372c9f35e40`. Raw JSON reports contain source fingerprints and binary SHA-256 hashes.
 
 ## Post-push online comparison
 
-Pending the new commit and completed workflow. Only compare refresh duration with the network/candidate/cache caveats above; the local pure-validation result is recorded separately.
+Run: https://github.com/LCMD-MicroServer/lpk/actions/runs/49223630271
+
+Source: `2a2a1903c0d0b9805e695744cfa41b38d5ea958c`, success.
+
+| Online metric | Before | After |
+| --- | ---: | ---: |
+| Workflow total, including queue and all steps | 237 s | 199 s |
+| Indexed entries | 893 | 895 |
+| Original entries removed | — | 0 |
+
+The observed workflow total decreased by 38 s (16.03%). Two new repositories were added: `itgo067/fluxtorrent-lzcapp` and `itgo067/pullmd-lzcapp`. All 893 baseline entries remain.
+
+The after-run information comes from the public Actions page. REST API quota was exhausted (HTTP 403, `X-RateLimit-Remaining: 0`); detailed job/step timing and logs were unavailable. The new refresh-step duration is **unknown** and is not replaced with workflow total time. Online data includes a changed candidate set, caching/network variation, and removal of npm installation, so this total-duration difference does not establish a pure validator speedup. The controlled local replay above is recorded separately. Raw after-run data and limitations are in `2026-12-14-online-after.json`.

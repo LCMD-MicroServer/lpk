@@ -1,0 +1,30 @@
+{
+  "runUrl": "https://github.com/LCMD-MicroServer/lpk/actions/runs/49223630271",
+  "runId": "49223630271",
+  "sourceCommit": "2a2a1903c0d0b9805e695744cfa41b38d5ea958c",
+  "conclusion": "success",
+  "durationSource": "Public GitHub Actions workflow list, including queue and all steps",
+  "workflowDurationSeconds": 199,
+  "baselineWorkflowDurationSeconds": 237,
+  "workflowSavedSeconds": 38,
+  "workflowSavedPercent": 16.03,
+  "indexRefreshDurationSeconds": null,
+  "catalog": {
+    "generatedAt": "2026-12-14T06:03:15.634Z",
+    "count": 895,
+    "bytes": 1026952,
+    "sha256": "50d32eccef746cc3bff6bf6c783a8c8287e7fd0fbd540cceda6457e0b6051ac2"
+  },
+  "baselineCount": 893,
+  "addedRepositories": [
+    "itgo067/fluxtorrent-lzcapp",
+    "itgo067/pullmd-lzcapp"
+  ],
+  "removedRepositories": [],
+  "limits": [
+    "GitHub REST API core quota was exhausted (HTTP 403, X-RateLimit-Remaining: 0); job/step timing could not be retrieved.",
+    "Detailed workflow logs require authentication. Refresh-specific timings, candidate counts, and rejection counts remain unknown.",
+    "Workflows include discovery, network, compile/install, tests, upload, deploy, and queue time; these durations are not pure-validator benchmarks.",
+    "Candidate corpus changed between runs: two new repositories were indexed. This is an observed online comparison, not a controlled causal benchmark."
+  ]
+}
