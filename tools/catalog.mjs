@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Collect public LPK v2 source projects. Only index layouts the browser packer supports.
+// Collect public LPK v1/v2 source projects. Only index layouts the browser packer supports.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { computeStats } from '../web/stats.js';
 
-const queries = ['lazycat lpk', 'lzcapp', 'lzc-app in:name', '懒猫微服', '懒猫应用', 'topic:lazycat', 'topic:lzcapp', 'topic:lazycat-app'];
+const queries = ['lazycat lpk', 'lzcapp', 'lzc-app in:name', '懒猫微服', '懒猫应用', 'topic:lazycat', 'topic:lzcapp', 'topic:lazycat-app', 'lpk lazycat in:readme'];
 const dailyQueries = ['lzcapp', 'lzc-app in:name', '懒猫应用', 'topic:lazycat'];
 const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'browser-lpk-indexer' };
@@ -85,13 +85,15 @@ export function extractComposeOverride(yaml) {
   return `${block.join('\n').trimEnd()}\n`;
 }
 
-export function entryFromFiles({ repo, rev, stars, owner, description = '', createdAt = null, pushedAt = null, packageYaml, manifestYaml, buildYaml = '', tree = [] }) {
-  if (!packageYaml || !manifestYaml || !rev) return null;
-  const id = rootScalar(packageYaml, 'package');
-  const version = rootScalar(packageYaml, 'version');
-  const name = rootScalar(packageYaml, 'name') || id.split('.').at(-1);
-  const author = rootScalar(packageYaml, 'author') || owner || repo.split('/')[0];
-  const summary = rootScalar(packageYaml, 'description') || description;
+export function entryFromFiles({ repo, rev, stars, owner, description = '', createdAt = null, pushedAt = null, packageYaml = '', manifestYaml, buildYaml = '', tree = [] }) {
+  if (!manifestYaml || !rev) return null;
+  const sourceVersion = packageYaml ? 2 : 1;
+  const metadataYaml = packageYaml || manifestYaml;
+  const id = rootScalar(metadataYaml, 'package');
+  const version = rootScalar(metadataYaml, 'version');
+  const name = rootScalar(metadataYaml, 'name') || id.split('.').at(-1);
+  const author = rootScalar(metadataYaml, 'author') || owner || repo.split('/')[0];
+  const summary = rootScalar(metadataYaml, 'description') || description;
   if (!/^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+$/.test(id) || !version || !name) return null;
   if (!/^application:\s*$/m.test(manifestYaml) || !/^\s+subdomain:\s*\S+/m.test(manifestYaml)) return null;
   if (/^\s*image:\s*['"]?embed:/m.test(manifestYaml)) return null;
@@ -113,15 +115,15 @@ export function entryFromFiles({ repo, rev, stars, owner, description = '', crea
   if (content.length > MAX_CONTENT_FILES || content.reduce((sum, file) => sum + (file.size || 0), 0) > MAX_CONTENT_BYTES) return null;
   if (content.some(file => !safeRelative(file.path.slice(contentPath.length + 1)))) return null;
   return {
-    id, name, version, repo, rev, stars,
+    id, name, version, repo, rev, stars, sourceVersion,
     owner: owner || repo.split('/')[0],
     author,
     description: summary,
-    homepage: rootScalar(packageYaml, 'homepage') || null,
+    homepage: rootScalar(metadataYaml, 'homepage') || null,
     createdAt,
     pushedAt,
     packageYaml, manifestYaml,
-    packageUrl: rawUrl(repo, rev, 'package.yml'),
+    packageUrl: sourceVersion === 2 ? rawUrl(repo, rev, 'package.yml') : null,
     manifestUrl: rawUrl(repo, rev, 'lzc-manifest.yml'),
     iconUrl: iconPath ? rawUrl(repo, rev, iconPath) : null,
     contentFiles: content.map(file => ({ path: file.path.slice(contentPath.length + 1), url: rawUrl(repo, rev, file.path), size: file.size || 0 })),
@@ -133,7 +135,7 @@ export function entryFromFiles({ repo, rev, stars, owner, description = '', crea
 function passesLzcLint(entry) {
   const dir = mkdtempSync(join(tmpdir(), 'lpk-index-'));
   try {
-    writeFileSync(join(dir, 'package.yml'), entry.packageYaml);
+    if (entry.packageYaml) writeFileSync(join(dir, 'package.yml'), entry.packageYaml);
     writeFileSync(join(dir, 'lzc-manifest.yml'), entry.manifestYaml);
     writeFileSync(join(dir, 'lzc-build.yml'), 'manifest: ./lzc-manifest.yml\n');
     const result = spawnSync('lzc-cli', ['project', 'lint', dir], { encoding: 'utf8', timeout: 15_000 });
@@ -145,7 +147,7 @@ function passesLzcLint(entry) {
 function passesIndexLint(entry) {
   if (process.env.LPK_INDEX_SKIP_LINT === '1') return true;
   const binary = fileURLToPath(new URL('../target/release/catalog-lint', import.meta.url));
-  const input = Buffer.concat([Buffer.from(entry.packageYaml), Buffer.from([0]), Buffer.from(entry.manifestYaml)]);
+  const input = Buffer.concat([Buffer.from(entry.packageYaml || entry.manifestYaml), Buffer.from([0]), Buffer.from(entry.manifestYaml)]);
   const result = spawnSync(binary, [], { input, encoding: 'utf8', timeout: 2_000 });
   if (!result.error && result.status === 0) return true;
   if (!result.error && result.status === 1) return false;
@@ -266,7 +268,7 @@ export async function collect({ previous = [], full = true } = {}) {
       for (let index = worker; index < batch.length; index += concurrency) {
         try {
           const source = result[`r${index}`];
-          if (!source?.package?.text || !source?.manifest?.text) continue;
+          if (!source?.manifest?.text) continue;
           const rev = source.defaultBranchRef?.target?.oid;
           if (!rev) continue;
           const metadata = {
@@ -293,7 +295,7 @@ export async function collect({ previous = [], full = true } = {}) {
           }
           const tree = await github(`/repos/${batch[index].repo}/git/trees/${rev}?recursive=1`);
           if (tree.truncated) continue;
-          const entry = entryFromFiles({ ...batch[index], ...metadata, rev, packageYaml: source.package.text, manifestYaml: source.manifest.text, buildYaml: source.build?.text || '', tree: tree.tree });
+          const entry = entryFromFiles({ ...batch[index], ...metadata, rev, packageYaml: source.package?.text || '', manifestYaml: source.manifest.text, buildYaml: source.build?.text || '', tree: tree.tree });
           if (entry && passesIndexLint(entry)) entries[index] = entry;
         } catch (error) { console.error(`skip ${batch[index].repo}: ${error.message}`); }
         finally {

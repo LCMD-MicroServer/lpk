@@ -152,9 +152,10 @@ pub fn pack(data: &[u8]) -> Result<Vec<u8>, String> {
         extras.push((name, reader.bytes()?));
     }
     if reader.pos != data.len() { return Err("输入含多余数据".into()); }
-    validate(package, manifest, icon, &files)?;
+    let legacy = package.is_empty();
+    validate(if legacy { manifest } else { package }, manifest, icon, &files)?;
     let mut outer = Vec::new();
-    append(&mut outer, "package.yml", package.as_bytes(), false)?;
+    if !legacy { append(&mut outer, "package.yml", package.as_bytes(), false)?; }
     append(&mut outer, "manifest.yml", manifest.as_bytes(), false)?;
     if !icon.is_empty() { append(&mut outer, "icon.png", icon, false)?; }
     for (name, bytes) in extras { append(&mut outer, name, bytes, false)?; }
@@ -176,7 +177,53 @@ pub fn pack(data: &[u8]) -> Result<Vec<u8>, String> {
         append(&mut outer, "content.tar", &content, false)?;
     }
     finish(&mut outer);
-    Ok(outer)
+    if legacy { tar_to_zip(&outer) } else { Ok(outer) }
+}
+
+// Legacy LPK v1 uses a ZIP container with the same manifest/content members.
+// Stored entries avoid a compression dependency in the Wasm binary.
+fn tar_to_zip(tar: &[u8]) -> Result<Vec<u8>, String> {
+    let mut out = Vec::new();
+    let mut central = Vec::new();
+    let mut cursor = 0;
+    let mut count = 0u16;
+    while cursor + 512 <= tar.len() && tar[cursor] != 0 {
+        let header = &tar[cursor..cursor + 512];
+        let name_len = header[..100].iter().position(|b| *b == 0).unwrap_or(100);
+        let name = &header[..name_len];
+        let size_text = std::str::from_utf8(&header[124..135]).map_err(|_| "invalid tar size")?;
+        let size = usize::from_str_radix(size_text, 8).map_err(|_| "invalid tar size")?;
+        let data = &tar[cursor + 512..cursor + 512 + size];
+        let mut crc = !0u32;
+        for byte in data {
+            crc ^= *byte as u32;
+            for _ in 0..8 { crc = (crc >> 1) ^ (0xedb88320 & (0u32.wrapping_sub(crc & 1))); }
+        }
+        crc = !crc;
+        let offset = out.len() as u32;
+        out.extend_from_slice(&0x04034b50u32.to_le_bytes());
+        for v in [20u16, 0x800, 0, 0, 33] { out.extend_from_slice(&v.to_le_bytes()); }
+        for v in [crc, size as u32, size as u32] { out.extend_from_slice(&v.to_le_bytes()); }
+        out.extend_from_slice(&(name.len() as u16).to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes());
+        out.extend_from_slice(name); out.extend_from_slice(data);
+        central.extend_from_slice(&0x02014b50u32.to_le_bytes());
+        for v in [20u16, 20, 0x800, 0, 0, 33] { central.extend_from_slice(&v.to_le_bytes()); }
+        for v in [crc, size as u32, size as u32] { central.extend_from_slice(&v.to_le_bytes()); }
+        for v in [name.len() as u16, 0, 0, 0, 0] { central.extend_from_slice(&v.to_le_bytes()); }
+        central.extend_from_slice(&0u32.to_le_bytes());
+        central.extend_from_slice(&offset.to_le_bytes()); central.extend_from_slice(name);
+        count += 1;
+        cursor += 512 + (size + 511) / 512 * 512;
+    }
+    let start = out.len() as u32;
+    let size = central.len() as u32;
+    out.extend(central);
+    out.extend_from_slice(&0x06054b50u32.to_le_bytes());
+    for v in [0u16, 0, count, count] { out.extend_from_slice(&v.to_le_bytes()); }
+    for v in [size, start] { out.extend_from_slice(&v.to_le_bytes()); }
+    out.extend_from_slice(&0u16.to_le_bytes());
+    Ok(out)
 }
 
 #[cfg(test)]

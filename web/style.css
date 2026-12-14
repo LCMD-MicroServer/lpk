@@ -179,3 +179,6 @@ a.rank-name:hover { color: var(--green-dark); text-decoration: underline; }
   .bar-row { grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 7px; }
   .site-footer { flex-direction: column; gap: 6px; }
 }
+
+.app-card { content-visibility: auto; contain-intrinsic-size: auto 250px; }
+#loadMore { display: block; margin: 24px auto; }

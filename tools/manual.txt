@@ -1,4 +1,4 @@
-# Public LPK v2 repositories that repository search may miss.
+# Public LPK v1/v2 repositories that repository search may miss.
 lazycat-contrib/adminer-lzcapp
 lazycat-contrib/pinry-lzcapp
 lazycat-contrib/wordpress-lzcapp

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="搜索公开 LPK v2 项目，在浏览器里用 Rust/Wasm 现场打包下载。">
+  <meta name="description" content="搜索公开 LPK v1/v2 项目，在浏览器中打包下载。">
   <title>LPK 应用索引</title>
   <link rel="stylesheet" href="./style.css">
 </head>
@@ -30,14 +30,14 @@
     <section id="appsView">
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">LPK v2 · 浏览器打包</p>
+          <p class="eyebrow">LPK v1/v2 · 浏览器打包</p>
           <h1>发现公开的 LPK 应用</h1>
           <p class="hero-text">索引公开源码，选定版本后在浏览器里用 Rust/Wasm 现场打成 LPK，不内嵌镜像。</p>
         </div>
         <div id="heroStats" class="hero-stats" aria-label="索引概况"></div>
       </div>
 
-      <div id="filters" class="filter-tabs" role="tablist" aria-label="应用筛选"></div>
+      <div id="filters" class="filter-tabs" role="group" aria-label="应用筛选"></div>
 
       <div class="list-heading">
         <h2 id="listTitle">全部应用</h2>
@@ -45,6 +45,8 @@
       </div>
       <p id="status" role="status" aria-live="polite"></p>
       <div id="results" class="app-grid"></div>
+      <button id="loadMore" class="more" type="button" hidden>加载更多应用</button>
+      <p><a href="./browse/1.html">浏览完整应用目录</a></p>
     </section>
 
     <section id="statsView" hidden>
@@ -58,7 +60,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>LPK v2 索引 · 静态页面 + Rust/Wasm 打包</span>
+    <span>LPK v1/v2 索引 · 静态页面 + Rust/Wasm 打包</span>
     <span id="generatedAt"></span>
   </footer>
 

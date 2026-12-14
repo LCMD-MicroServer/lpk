@@ -25,7 +25,7 @@ function textOf(node) {
 }
 
 const elements = new Map();
-for (const id of ['query','status','listTitle','resultCount','results','appsView','statsView','stats','heroStats','filters','navApps','navStats','generatedAt']) {
+for (const id of ['query','status','listTitle','resultCount','results','appsView','statsView','stats','heroStats','filters','navApps','navStats','generatedAt','loadMore']) {
   elements.set(id, element());
 }
 globalThis.document = {
@@ -55,6 +55,7 @@ const catalog = {
 const adminer = sources.entries.find(entry => entry.name === 'Adminer');
 let assetFetches = 0;
 globalThis.fetch = async url => {
+  if (url === './entries/adminer.json') { const { detailsUrl, ...entry } = catalog.entries.find(entry => entry.name === 'Adminer'); return { ok: true, json: async () => entry }; }
   if (url === './catalog.json') return { ok: true, json: async () => catalog };
   if (url === './history.jsonl') {
     return { ok: true, text: async () => [
@@ -104,6 +105,12 @@ elements.get('filters').children[0].onclick();
 await app.search();
 assert.equal(elements.get('results').children.length, 3);
 
+elements.get('query').value = 'ADMINER fixture';
+await app.search();
+assert.equal(elements.get('results').children.length, 1);
+elements.get('query').value = 'Adminer 不存在';
+await app.search();
+assert.equal(elements.get('results').children.length, 0);
 elements.get('query').value = '不存在的项目';
 await app.search();
 assert.equal(elements.get('results').children.length, 0);
@@ -125,6 +132,7 @@ app.renderRoute();
 elements.get('query').value = 'Adminer';
 await app.search();
 assert.equal(elements.get('results').children.length, 1);
+catalog.entries.find(entry => entry.name === 'Adminer').detailsUrl = './entries/adminer.json';
 const button = find(elements.get('results').children[0], node => node.className === 'download');
 assert.ok(button, 'download button should exist');
 await button.onclick();
@@ -135,5 +143,18 @@ assert.ok(lpk.includes('deploy_params.yml'));
 assert.ok(lpk.includes('compose.override.yml'));
 assert.ok(lpk.includes('NET_ADMIN'));
 assert.ok(lpk.includes('content.tar'));
+// Keep the DOM bounded as the catalog grows; loading another batch preserves results.
+const originalEntries = catalog.entries;
+catalog.entries = Array.from({ length: 85 }, (_, index) => ({ ...originalEntries[0], name: `App ${index}`, id: `cloud.lazycat.app.test${index}` }));
+elements.get('query').value = '';
+await app.search();
+assert.equal(elements.get('results').children.length, 36);
+assert.equal(elements.get('loadMore').hidden, false);
+elements.get('loadMore').onclick();
+assert.equal(elements.get('results').children.length, 72);
+elements.get('loadMore').onclick();
+assert.equal(elements.get('results').children.length, 85);
+assert.equal(elements.get('loadMore').hidden, true);
+catalog.entries = originalEntries;
 URL.createObjectURL = originalCreate;
 console.log('Search, stats view, and indexed LPK download tests passed');

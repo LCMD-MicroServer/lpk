@@ -13,6 +13,11 @@ const tree = [
   { path: 'lzc-deploy-params.yml', type: 'blob', mode: '100644', size: 100 },
 ];
 const base = { repo: 'lazycat-contrib/adminer-lzcapp', rev: 'a'.repeat(40), stars: 1, owner: 'lazycat-contrib', description: 'repo description', createdAt: '2024-01-01T00:00:00Z', pushedAt: '2026-12-01T00:00:00Z', packageYaml, manifestYaml, tree };
+const legacy = entryFromFiles({ ...base, packageYaml: '', manifestYaml: packageYaml + manifestYaml });
+assert.equal(legacy.sourceVersion, 1);
+assert.equal(legacy.packageUrl, null);
+assert.equal(legacy.id, 'community.lazycat.app.adminer');
+assert.equal(entryFromFiles({ ...base, packageYaml: '', manifestYaml }), null);
 const plain = entryFromFiles({ ...base, buildYaml });
 assert.equal(plain.contentFiles.length, 1);
 assert.equal(plain.composeOverrideYaml, null);

@@ -46,10 +46,11 @@ jobs:
       - name: Test browser package format
         run: |
           node tests/catalog.mjs
+          node tests/site.mjs
           node tests/stats.mjs
           node tests/smoke.mjs
           node tests/ui.mjs
-      - name: Refresh public LPK v2 index
+      - name: Refresh public LPK v1/v2 index
         env:
           GH_TOKEN: ${{ github.token }}
           LPK_INDEX_FULL: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
@@ -76,8 +77,7 @@ jobs:
           exit 1
       - name: Assemble site
         run: |
-          mkdir -p dist
-          cp web/* dist/
+          node tools/site.mjs dist
           cp target/wasm32-unknown-unknown/release/browser_lpk.wasm dist/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
